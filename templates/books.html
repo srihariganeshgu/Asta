@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+
+{% block content %}
+<div class="card-container">
+    {% for book in books %}
+        <figure>
+            <img src="{{ book.cover_url }}" alt="Book Cover">
+            <figcaption>
+                <h3>{{ book.title }}</h3>
+                <h6>By {{ book.author_name }}</h6>
+
+                {% if book.id is defined and book.id %}
+                    <!-- DB book with an ID -->
+                    <a class="btn btn-outline-success btn-sm" href="{{ url_for('book_preview', id=book.id) }}">Read More</a>
+                {% elif book.temp_id is defined %}
+                    <!-- API book without DB ID but has a temp_id -->
+                    <a class="btn btn-outline-success btn-sm" href="{{ url_for('api_book_preview', temp_id=book.temp_id) }}">Read More</a>
+                {% else %}
+                    <!-- Fallback for books with no ID or temp_id -->
+                    <a class="btn btn-outline-success btn-sm disabled" href="#">Read More</a>
+                {% endif %}
+            </figcaption>
+        </figure>
+    {% endfor %}
+</div>
+{% endblock %}

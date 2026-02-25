@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block styles %}
+<style>
+    /* Video background like homepage */
+    body, html {
+        height: 100%;
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .bg-video {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        min-width: 100%;
+        min-height: 100%;
+        z-index: -1; /* behind everything */
+        object-fit: cover;
+        filter: brightness(0.1);
+    }
+
+.login-container {
+    width: 650px;            /* fixed width */
+    height: 700px;           /* fixed height */
+    margin: 80px auto;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0); /* fully transparent */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* centers content vertically */
+}
+
+    .login-container h1 {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .login-container .btn {
+        background-color: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        border: 2px solid #fff;
+        transition: all 0.3s ease;
+    }
+
+    .login-container .btn:hover {
+        background-color: #28a745;
+        color: #fff;
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Video background -->
+    <video autoplay muted loop class="bg-video">
+        <source src="{{ url_for('static', filename='videos/library_bg.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="login-container">
+        <h1>Login Form</h1>
+        {% from 'bootstrap5/form.html' import render_form %}
+        {{ render_form(form) }}
+        <a class="btn col-12 mt-3" href="{{ url_for('home') }}">Back To Home</a>
+    </div>
+{% endblock %}
