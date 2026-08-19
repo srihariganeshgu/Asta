@@ -1,204 +1,205 @@
-# 📚 ASTA — Library Management System
+# ASTA — Library Management System
 
-A full-featured web-based **Library Management System** built with **Flask**, **SQLAlchemy**, and **Bootstrap 5**. ASTA allows users to discover, borrow, and manage books while giving admins full control over the library catalog and user activity.
-
----
-
-## 🌟 Features
-
-### 👤 User Features
-
-- **Register & Login** — Secure authentication with session management via Flask-Login
-- **Browse Books** — View the full library catalog with cover images and details
-- **Search Books** — Search books in real-time using the **Google Books API**
-- **Borrow Books** — Borrow available books with automatic due date tracking (3-day period)
-- **Return Books** — Submit return requests, pending admin approval
-- **Overdue Alerts** — Automatic flash notifications for overdue borrowed books
-- **User Profile** — Customizable profile with avatar selection and bio
-- **Borrow History** — View personal borrow records with status and dates
-
-### 🛠️ Admin Features
-
-- **User Dashboard** — View and manage all registered users
-- **Book Management** — Add, edit, and delete books from the catalog
-- **Import from Google Books** — Search and import books directly from the Google Books API
-- **Borrow Management** — View all active borrows across all users
-- **Return Approval** — Approve book return requests and update inventory counts
+ASTA is a full-featured web-based Library Management System built using Flask, SQLAlchemy, and Bootstrap. It enables users to browse, borrow, and manage books while providing administrators with complete control over the library catalog and user activity.
 
 ---
 
-## 🗂️ Project Structure
+## Overview
 
-```
-ASTA/
-├── main.py               # Flask application entry point with all routes
-├── db_models.py          # SQLAlchemy database models (User, Book, Borrow)
-├── forms.py              # WTForms form definitions
-├── create_admin.py       # Utility script to create an admin user
-├── requirements.txt      # Python dependencies
-├── instance/
-│   └── project.db        # SQLite database (auto-generated)
-├── static/               # Static assets (CSS, JS, images)
-└── templates/            # Jinja2 HTML templates
-    ├── base.html
-    ├── index.html
-    ├── login.html
-    ├── register.html
-    ├── books.html
-    ├── book_preview.html
-    ├── search.html
-    ├── results.html
-    ├── borrowed_books.html
-    ├── dashboard.html
-    ├── profile.html
-    ├── edit_profile.html
-    └── edit_book.html
-```
+ASTA provides a structured platform for managing library operations with both user-facing and administrative capabilities:
+
+- User authentication and session management  
+- Book browsing with detailed metadata  
+- Real-time search integration using Google Books API  
+- Borrow and return workflow with due date tracking  
+- Administrative control over users and catalog  
+- Borrow tracking and return approval system  
 
 ---
 
-## 🗄️ Database Models
+## Technology Stack
 
-| Model    | Table          | Description                                         |
-| -------- | -------------- | --------------------------------------------------- |
-| `User`   | `user_table`   | Stores registered users with roles and profile info |
-| `Book`   | `book_table`   | Stores library book catalog with metadata           |
-| `Borrow` | `borrow_table` | Tracks borrow records, due dates, and return status |
+| Category | Technology |
+|----------|------------|
+| Backend | Python, Flask |
+| ORM | Flask-SQLAlchemy, SQLAlchemy |
+| Database | SQLite |
+| Authentication | Flask-Login |
+| Forms | Flask-WTF, WTForms |
+| Frontend | HTML5, CSS3, Bootstrap 5 |
+| External API | Google Books API |
 
 ---
 
-## 🚀 Getting Started
+## Project Structure
+
+    ASTA/
+    ├── main.py               # Flask application entry point
+    ├── db_models.py          # Database models (User, Book, Borrow)
+    ├── forms.py              # Form definitions
+    ├── create_admin.py       # Admin creation script
+    ├── requirements.txt      # Dependencies
+    ├── instance/
+    │   └── project.db        # SQLite database
+    ├── static/               # CSS, JS, images
+    └── templates/            # HTML templates
+
+---
+
+## Database Models
+
+| Model  | Table         | Description |
+|--------|--------------|------------|
+| User   | user_table   | Stores user accounts and roles |
+| Book   | book_table   | Stores book catalog metadata |
+| Borrow | borrow_table | Tracks borrow records and return status |
+
+---
+
+## Installation
 
 ### Prerequisites
 
-- Python **3.10+**
-- pip
+- Python 3.10 or later  
+- pip  
 
-### 1. Clone the Repository
+### Clone the Repository
 
-```bash
-git clone https://github.com/your-username/asta-libmanagement.git
-cd asta-libmanagement/ASTA
-```
+    git clone https://github.com/your-username/asta-libmanagement.git
+    cd asta-libmanagement/ASTA
 
-### 2. Create a Virtual Environment
+### Create Virtual Environment
 
-```bash
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS / Linux
-source venv/bin/activate
-```
+    python -m venv venv
+    venv\Scripts\activate        # Windows
+    source venv/bin/activate     # macOS / Linux
 
-### 3. Install Dependencies
+### Install Dependencies
 
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure the Google Books API Key
-
-Open `main.py` and replace the placeholder with your actual key:
-
-```python
-GOOGLE_API_KEY = "YOUR_GOOGLE_BOOKS_API_KEY_HERE"
-```
-
-> 🔑 Get your free API key from the [Google Cloud Console](https://console.cloud.google.com/).
-
-### 5. Run the Application
-
-```bash
-python main.py
-```
-
-The app will start at **http://localhost:3000**
-
-### 6. Create an Admin Account
-
-Run the admin creation utility:
-
-```bash
-python create_admin.py
-```
+    pip install -r requirements.txt
 
 ---
 
-## 🔑 Default Routes
+## Configuration
 
-| Route                        | Description                 | Access    |
-| ---------------------------- | --------------------------- | --------- |
-| `/`                          | Landing / Home page         | Public    |
-| `/register`                  | User registration           | Public    |
-| `/login`                     | User login                  | Public    |
-| `/logout`                    | Logout                      | Logged In |
-| `/books`                     | Browse all library books    | Logged In |
-| `/book/<id>`                 | Individual book preview     | Logged In |
-| `/search`                    | Search via Google Books API | Logged In |
-| `/borrow_book/<book_id>`     | Borrow a book               | Logged In |
-| `/borrowed_books`            | View borrow records         | Logged In |
-| `/return/<book_id>`          | Request a book return       | Logged In |
-| `/profile`                   | User profile page           | Logged In |
-| `/edit_profile`              | Edit profile avatar & bio   | Logged In |
-| `/users`                     | Admin user dashboard        | Admin     |
-| `/edit_book/<book_id>`       | Admin — edit a book         | Admin     |
-| `/delete_book/<book_id>`     | Admin — delete a book       | Admin     |
-| `/delete_user/<id>`          | Admin — delete a user       | Admin     |
-| `/submit_return/<uid>/<bid>` | Admin — approve book return | Admin     |
+### Google Books API
+
+Set your API key in `main.py`:
+
+    GOOGLE_API_KEY = "YOUR_GOOGLE_BOOKS_API_KEY"
 
 ---
 
-## 🛠️ Tech Stack
+## Running the Application
 
-| Layer        | Technology                         |
-| ------------ | ---------------------------------- |
-| Backend      | Python, Flask 3.1                  |
-| ORM          | Flask-SQLAlchemy 3.1, SQLAlchemy 2 |
-| Database     | SQLite (via SQLAlchemy)            |
-| Auth         | Flask-Login 0.6                    |
-| Forms        | Flask-WTF 1.2, WTForms 3.2         |
-| Frontend     | Bootstrap 5 (via Bootstrap-Flask)  |
-| External API | Google Books API                   |
+    python main.py
+
+The application will be available at:
+
+    http://localhost:3000
 
 ---
 
-## ⚙️ Environment & Configuration
+## Admin Setup
 
-| Setting                   | Default Value                           |
-| ------------------------- | --------------------------------------- |
-| `SECRET_KEY`              | Set in `main.py` (change in production) |
-| `SQLALCHEMY_DATABASE_URI` | `sqlite:///project.db`                  |
-| `GOOGLE_API_KEY`          | Set manually in `main.py`               |
-| Server Port               | `3000`                                  |
-| Debug Mode                | `True` (disable in production)          |
+Create an admin account:
 
-> ⚠️ **Production Notice**: Before deploying, set a strong `SECRET_KEY`, disable `debug=True`, and store sensitive keys using environment variables or a `.env` file.
+    python create_admin.py
 
 ---
 
-## 📦 Dependencies
+## Core Features
 
-See [`requirements.txt`](./requirements.txt) for the full list. Key packages:
+User Features:
+- User registration and login  
+- Browse and search books  
+- Borrow and return books  
+- View borrow history  
+- Profile management  
 
-- `Flask` — Web framework
-- `Flask-SQLAlchemy` — ORM integration
-- `Flask-Login` — User session management
-- `Flask-WTF` — Form handling with CSRF protection
-- `Bootstrap-Flask` — Bootstrap 5 integration
-- `requests` — HTTP client for Google Books API calls
-- `email_validator` — Email field validation
-
----
-
-## 📄 License
-
-This project is developed as part of a **Capstone Project** and is intended for educational purposes.
+Admin Features:
+- Manage users  
+- Add, edit, and delete books  
+- Import books from Google Books API  
+- View active borrows  
+- Approve return requests  
 
 ---
 
-## 👨‍💻 Author
+## Routes
 
-**Sri Hari**  
-Capstone Project — ASTA Library Management System  
-© 2026
+| Route | Description | Access |
+|------|------------|--------|
+| / | Home page | Public |
+| /register | User registration | Public |
+| /login | User login | Public |
+| /logout | Logout | Logged In |
+| /books | Browse books | Logged In |
+| /book/<id> | Book details | Logged In |
+| /search | Search books | Logged In |
+| /borrow_book/<id> | Borrow book | Logged In |
+| /borrowed_books | Borrow records | Logged In |
+| /return/<id> | Request return | Logged In |
+| /profile | User profile | Logged In |
+| /edit_profile | Edit profile | Logged In |
+| /users | User management | Admin |
+| /edit_book/<id> | Edit book | Admin |
+| /delete_book/<id> | Delete book | Admin |
+| /delete_user/<id> | Delete user | Admin |
+| /submit_return/<uid>/<bid> | Approve return | Admin |
+
+---
+
+## Environment Configuration
+
+| Setting | Default |
+|--------|--------|
+| SECRET_KEY | Defined in main.py |
+| SQLALCHEMY_DATABASE_URI | sqlite:///project.db |
+| GOOGLE_API_KEY | Set manually |
+| Server Port | 3000 |
+| Debug Mode | True |
+
+For production:
+- Use environment variables  
+- Disable debug mode  
+- Set a secure secret key  
+
+---
+
+## Dependencies
+
+Key packages:
+
+- Flask  
+- Flask-SQLAlchemy  
+- Flask-Login  
+- Flask-WTF  
+- Bootstrap-Flask  
+- requests  
+- email_validator  
+
+Refer to requirements.txt for full details.
+
+---
+
+## Deployment
+
+Steps:
+1. Configure environment variables  
+2. Set up database  
+3. Deploy using a Python hosting service (Render, Railway, or VPS)  
+
+---
+
+## License
+
+This project is developed as part of a capstone project and is intended for educational purposes.
+
+---
+
+## Author
+
+Sri Hari  
+ASTA Library Management System  
+2026
